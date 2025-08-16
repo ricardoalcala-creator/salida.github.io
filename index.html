@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Despedida de Generación</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(to right, #141e30, #243b55);
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #ffdd57;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin-bottom: 40px;
+    }
+
+    .alumnos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, background 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .nombre {
+      font-size: 1.1em;
+      font-weight: bold;
+    }
+
+    .descripcion {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: all 0.5s ease;
+      margin-top: 10px;
+      font-size: 0.95em;
+      color: #ddd;
+    }
+
+    .card.activo .descripcion {
+      max-height: 200px;
+      opacity: 1;
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 0.9em;
+      color: #ccc;
+    }
+
+    /* Animación de entrada */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 1s forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎓 Despedida Generación de Sistemas 2025 🎓</h1>
+  <p>Hoy, 15 de agosto de 2025, celebramos el esfuerzo y dedicación de cada uno de ustedes.<br>
+     ¡Felicidades por concluir su carrera en Sistemas!</p>
+
+  <div class="alumnos" id="listaAlumnos">
+    <!-- Se generan con JS -->
+  </div>
+
+  <footer>
+    Con cariño y admiración, ¡les deseo lo mejor en su camino profesional! Atte. Su profesor Ricardo Alcalá 🌟
+  </footer>
+
+  <script>
+    const alumnos = [
+      { nombre: "Cabrera Rivas Jorge German", descripcion: "Mi querido cabrera el mas pequeño de edad de este grupo siempre as sido callado y muy buena persona se que seras un gran ingeniero espero poder verte brillar en un futuro" },
+      { nombre: "Hernandez Gomez Kevin Octavio", descripcion: "Mi mas apacionado chiva hermano espero que puedas seguir creciendo tienes un gran corazon espero que ese corazon lo reflejes en tu carrera" },
+      { nombre: "Isais Ramos Luis Mario", descripcion: "Hey que Show el alumno mas ruidoso del condado el (niñote) espero que seas igual de grande que lo que as sido hasta el momento como ingeniero" },
+      { nombre: "Vazquez Juarez Jorge Alejandro", descripcion: "Un gran amigo y un buen colega como alumno con tigo casi no me tuve que esforzar espero que sigas creciendo " },
+      { nombre: "Camacho Cuevas Sergio", descripcion: "SERCH!!! gracias por los consejos de los alumnos tambien se aprende espero que si la empresa donde trabajas es tu futuro te prove mas recuerda que no esta mal mirar otros horizontes" },
+      { nombre: "Delgado Gonzalez Teodoro", descripcion: "Le dicen el rompe corazones el que mas enamoro a las chicas pero de los mas listo se que si te aplicas puedes ser el mejor de la carrera mi teo " },
+      { nombre: "Jalomo Garcia Efren Aldayr", descripcion: "Efren levantaste el vuelo de ultimomento y recuerda si hay suerte pero cuando tomamos las oportunidades de nosotros depende hacer que esa puerta abra me alegra que estes encontrando el camino" }
+    ];
+
+    const contenedor = document.getElementById("listaAlumnos");
+
+    alumnos.forEach((alumno, index) => {
+      const card = document.createElement("div");
+      card.classList.add("card", "fade-in");
+      card.style.animationDelay = `${index * 0.3}s`;
+
+      card.innerHTML = `
+        <div class="nombre">${alumno.nombre}</div>
+        <div class="descripcion">${alumno.descripcion}</div>
+      `;
+
+      // Evento para desplegar la descripción
+      card.addEventListener("click", () => {
+        card.classList.toggle("activo");
+      });
+
+      contenedor.appendChild(card);
+    });
+  </script>
+</body>
+</html>
+
